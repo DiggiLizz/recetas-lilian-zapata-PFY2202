@@ -1,46 +1,52 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import ListaRecetas from './ListaRecetas';
 
-test('deberia cubrir el ciclo de vida completo: carga, guardado y navegacion', async () => {
-  render(<ListaRecetas />);
+// Mock del fetch para cubrir líneas 19, 23 y 24
+const mockFetchError = () => {
+  global.fetch = jest.fn(() =>
+    Promise.reject(new Error("Paciente Con Cuadro Febril (Error Api)"))
+  );
+};
 
-  // 1. Carga inicial: Verifica que MSW entregó los datos
-  const tituloReceta = await screen.findByText(/Pastel de Choclo/i);
-  expect(tituloReceta).toBeInTheDocument();
-
-  // 2. ABRIR LA FICHA: Necesario para entrar en el flujo del modal
-  const btnVerFicha = screen.getByText(/Ver Ficha/i);
-  fireEvent.click(btnVerFicha);
-
-  // 3. Guardar Receta: Ahora visible en el modal
-  const btnGuardar = await screen.findByText(/Guardar Receta/i);
-  fireEvent.click(btnGuardar);
-
-  // 4. Cerrar el modal: Usamos el TestID para asegurar el clic
-  const btnVolver = screen.getByTestId('btn-cerrar-detalle');
-  fireEvent.click(btnVolver);
-
-  // 5. Cambio de Tabs: Verifica la lógica de filtrado de favoritos
-  const tabFavoritos = screen.getByText(/Muestras Guardadas/i);
-  fireEvent.click(tabFavoritos);
+describe('Auditoría Integral - ListaRecetas', () => {
   
-  expect(screen.getByText(/Pastel de Choclo/i)).toBeInTheDocument();
-}); // Cierre correcto del primer test
+  test('debería cubrir el ciclo de vida completo y la gestión de muestras', async () => {
+    render(<ListaRecetas />);
 
-test('deberia cubrir lineas de error o filtros vacios', async () => {
-  render(<ListaRecetas />);
-  
-  // Esperamos un momento a que el componente cargue antes de cambiar tabs
-  await waitFor(() => {
-    expect(screen.getByText(/Explorar Recetas/i)).toBeInTheDocument();
+    // 1. Carga Inicial
+    await waitFor(() => {
+      expect(screen.getByText(/Pastel De Choclo/i)).toBeInTheDocument();
+    });
+
+    // 2. Abrir Ficha y Guardar (Cubre lógica de guardado)
+    const botonesVer = screen.getAllByText(/Ver Ficha/i);
+    fireEvent.click(botonesVer[0]);
+    
+    // Esperamos que aparezca el modal y pulsamos Guardar
+    const btnGuardar = await screen.findByText(/Guardar Receta/i);
+    fireEvent.click(btnGuardar);
+
+    // 3. Navegación y Gestión del Banco (Cubre líneas 93-127)
+    const tabGuardados = screen.getByText(/Muestras Guardadas/i);
+    fireEvent.click(tabGuardados);
+    
+    // Verificamos que esté en el banco
+    expect(screen.getByText(/Banco De Muestras Guardadas/i)).toBeInTheDocument();
+
+    // 4. ELIMINAR MUESTRA (Acción crítica para el coverage)
+    const btnDescartar = screen.getByText(/Descartar/i);
+    fireEvent.click(btnDescartar);
+
+    // Verificamos el mensaje de lista vacía
+    expect(screen.getByText(/No hay suministros registrados/i)).toBeInTheDocument();
   });
-  
-  // Probamos la navegacion rapida para cubrir las lineas 111-112
-  const tabFavoritos = screen.getByText(/Muestras Guardadas/i);
-  fireEvent.click(tabFavoritos);
-  
-  const tabExplorar = screen.getByText(/Explorar Recetas/i);
-  fireEvent.click(tabExplorar);
-  
-  expect(screen.getByText(/Explorar Recetas/i)).toBeInTheDocument();
+
+  test('debería mostrar error cuando la API falla (Cobertura líneas 19-24)', async () => {
+    mockFetchError();
+    render(<ListaRecetas />);
+    
+    const mensajeError = await screen.findByTestId('error-message');
+    expect(mensajeError).toBeInTheDocument();
+    expect(mensajeError).toHaveTextContent(/Paciente Con Cuadro Febril/i);
+  });
 });

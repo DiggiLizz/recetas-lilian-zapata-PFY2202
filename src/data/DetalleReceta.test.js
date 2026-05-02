@@ -1,22 +1,37 @@
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import DetalleReceta from './DetalleReceta';
 
+const recetaMock = {
+  id: 1,
+  titulo: "Pastel De Choclo",
+  detalle: { ingredientes: ["Choclo"], preparacion: ["Cocer"], tiempo: "60 Min" }
+};
+
 test('deberia alcanzar cobertura total en el detalle de receta', async () => {
-  const recetaMock = { id: '1', titulo: 'Pastel de Choclo' };
-  const mockCerrar = jest.fn();
+  const mockOnGuardar = jest.fn();
+  const mockAlCerrar = jest.fn();
 
-  render(<DetalleReceta receta={recetaMock} onCerrar={mockCerrar} />);
+  render(
+    <DetalleReceta 
+      idReceta={1} 
+      recetaCompleta={recetaMock} 
+      onGuardar={mockOnGuardar} 
+      alCerrar={mockAlCerrar} 
+    />
+  );
 
-  // 1. Esperamos que el laboratorio (GraphQL) entregue los datos
+  // 1. Sincronización: Buscamos 60 Min (no 45)
   await waitFor(() => {
-    expect(screen.getByText(/45 min/i)).toBeInTheDocument();
+    expect(screen.getByText(/60 Min/i)).toBeInTheDocument();
   });
 
-  // 2. Estímulo directo al botón de cerrar usando su ID de prueba
-  // Probamos con el botón de la esquina (X) que suele ser la línea 29
-  const btnCerrarEsquina = screen.getByText('×'); 
-  fireEvent.click(btnCerrarEsquina);
-  
-  // 3. Verificamos la respuesta del sistema
-  expect(mockCerrar).toHaveBeenCalled();
+  // 2. Cubrir Línea 76 (Cierre):
+  const btnVolver = screen.getByTestId('btn-cerrar-detalle');
+  fireEvent.click(btnVolver);
+  expect(mockAlCerrar).toHaveBeenCalled();
+
+  // 3. Cubrir Línea de Guardado:
+  const btnGuardar = screen.getByText(/Guardar Receta/i);
+  fireEvent.click(btnGuardar);
+  expect(mockOnGuardar).toHaveBeenCalled();
 });
