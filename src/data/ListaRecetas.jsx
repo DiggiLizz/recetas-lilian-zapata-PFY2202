@@ -10,6 +10,7 @@ const ListaRecetas = () => {
   const [pestañaActiva, setPestañaActiva] = useState('explorar');
 
   useEffect(() => {
+    // Usamos la ruta sintonizada con Handlers y Cypress
     fetch('/api/listado')
       .then((res) => {
         if (!res.ok) throw new Error('Paciente Con Cuadro Febril (Error Api)'); 
@@ -33,92 +34,96 @@ const ListaRecetas = () => {
     ? [...recetas, ...guardadas].find(r => r.id === idSeleccionado) 
     : null;
 
-  if (error) return <div data-testid="error-message" className="error">Error: {error}</div>;
-
   return (
     <div className="container">
+      {/* Título siempre visible para que Cypress no falle el "be.visible" */}
       <h1 data-testid="main-title">Recetas <span>Sekhmet</span></h1>
       <h2>Crónicas Gastronómicas Contemporáneas</h2>
 
-      <nav className="navegacion-tabs">
-        <button 
-          className={pestañaActiva === 'explorar' ? 'tab-link activo' : 'tab-link'} 
-          onClick={() => setPestañaActiva('explorar')}
-        >
-          Explorar Recetas
-        </button>
-        <button 
-          className={pestañaActiva === 'guardadas' ? 'tab-link activo' : 'tab-link'} 
-          onClick={() => setPestañaActiva('guardadas')}
-        >
-          Muestras Guardadas ({guardadas.length})
-        </button>
-      </nav>
-
-      {pestañaActiva === 'explorar' ? (
-        <div className="grid-recetas">
-          {recetas.map((receta) => (
-            <div key={receta.id} data-testid="receta-card" className="receta-card">
-              <div className="imagen-contenedor">
-                <span className="etiqueta-categoria">{receta.categoria}</span>
-                <img src={receta.imagen} alt={receta.titulo} className="receta-foto" />
-              </div>
-              
-              <div className="contenido-card">
-                <div>
-                  <h3>{receta.titulo}</h3>
-                  <hr className="separador-card" />
-                  <p><strong>Nivel De Cuidado:</strong> {receta.dificultad}</p>
-                </div>
-                
-                {/* Ajustado: Solo un botón centrado */}
-                <div className="acciones-card-centrada">
-                  <button 
-                    onClick={() => setIdSeleccionado(receta.id)} 
-                    className="boton-ver-centrado"
-                  >
-                    Ver Ficha
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+      {error ? (
+        <div data-testid="error-message" className="error">Error: {error}</div>
       ) : (
-        <section className="seccion-guardados-pestana">
-          <h2>Banco De Muestras Guardadas</h2>
-          {guardadas.length === 0 ? (
-            <div className="mensaje-vacio">
-              <p>No hay suministros registrados en el archivo histórico.</p>
-              <button onClick={() => setPestañaActiva('explorar')} className="boton-ver">Regresar Al Explorador</button>
-            </div>
-          ) : (
+        <>
+          <nav className="navegacion-tabs">
+            <button 
+              className={pestañaActiva === 'explorar' ? 'tab-link activo' : 'tab-link'} 
+              onClick={() => setPestañaActiva('explorar')}
+            >
+              Explorar Recetas
+            </button>
+            <button 
+              className={pestañaActiva === 'guardadas' ? 'tab-link activo' : 'tab-link'} 
+              onClick={() => setPestañaActiva('guardadas')}
+            >
+              Muestras Guardadas ({guardadas.length})
+            </button>
+          </nav>
+
+          {pestañaActiva === 'explorar' ? (
             <div className="grid-recetas">
-              {guardadas.map((r) => (
-                <div key={r.id} className="receta-card">
+              {recetas.map((receta) => (
+                <div key={receta.id} data-testid="receta-card" className="receta-card">
                   <div className="imagen-contenedor">
-                    <span className="etiqueta-categoria">{r.categoria}</span>
-                    <img src={r.imagen} alt={r.titulo} className="receta-foto" />
+                    <span className="etiqueta-categoria">{receta.categoria}</span>
+                    <img src={receta.imagen} alt={receta.titulo} className="receta-foto" />
                   </div>
                   
                   <div className="contenido-card">
                     <div>
-                      <h3>{r.titulo}</h3>
+                      <h3>{receta.titulo}</h3>
                       <hr className="separador-card" />
+                      <p><strong>Nivel De Cuidado:</strong> {receta.dificultad}</p>
                     </div>
-                    {/* En guardadas también podemos dejar solo el botón de Detalles y Descartar */}
-                    <div className="acciones-card">
-                      <button onClick={() => setIdSeleccionado(r.id)} className="boton-ver">Detalles</button>
-                      <button onClick={() => eliminarGuardada(r.id)} className="boton-descartar">Descartar</button>
+                    
+                    <div className="acciones-card-centrada">
+                      <button 
+                        onClick={() => setIdSeleccionado(receta.id)} 
+                        className="boton-ver-centrado"
+                      >
+                        Ver Ficha
+                      </button>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
+          ) : (
+            <section className="seccion-guardados-pestana">
+              <h2>Banco De Muestras Guardadas</h2>
+              {guardadas.length === 0 ? (
+                <div className="mensaje-vacio">
+                  <p>No hay suministros registrados en el archivo histórico.</p>
+                  <button onClick={() => setPestañaActiva('explorar')} className="boton-ver">Regresar Al Explorador</button>
+                </div>
+              ) : (
+                <div className="grid-recetas">
+                  {guardadas.map((r) => (
+                    <div key={r.id} data-testid="receta-card-guardada" className="receta-card">
+                      <div className="imagen-contenedor">
+                        <span className="etiqueta-categoria">{r.categoria}</span>
+                        <img src={r.imagen} alt={r.titulo} className="receta-foto" />
+                      </div>
+                      
+                      <div className="contenido-card">
+                        <div>
+                          <h3>{r.titulo}</h3>
+                          <hr className="separador-card" />
+                        </div>
+                        <div className="acciones-card">
+                          <button onClick={() => setIdSeleccionado(r.id)} className="boton-ver">Detalles</button>
+                          <button onClick={() => eliminarGuardada(r.id)} className="boton-descartar">Descartar</button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
           )}
-        </section>
+        </>
       )}
 
+      {/* Modal de Detalle */}
       {idSeleccionado && recetaParaModal && (
         <DetalleReceta 
           idReceta={idSeleccionado} 
