@@ -2,9 +2,9 @@ const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
   e2e: {
-    // Esto obliga a Cypress a ignorar cualquier carpeta de ejemplo
-    specPattern: 'cypress/e2e/prueba_sekhmet.cy.js', 
-    supportFile: false, // Desactivamos esto momentáneamente para evitar conflictos
+    // CAMBIO CLAVE: El uso de **/*.cy.js permite ver todos los archivos en e2e
+    specPattern: 'cypress/e2e/**/*.cy.js', 
+    supportFile: false, 
     setupNodeEvents(on, config) {
       // implement node event listeners here
     },

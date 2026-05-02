@@ -1,32 +1,26 @@
-// cambiamos los instrumentos de la v2 por la v1
 import { rest, graphql } from 'msw';
+// Salimos una carpeta arriba y entramos a data
+import dataReal from '../data/recetas.json'; 
 
 export const handlers = [
-  // mock para la api rest (listado) usando rest.get
   rest.get('/api/listado', (req, res, ctx) => {
-    return res(
-      ctx.status(200),
-      ctx.json([
-        { 
-          id: '1', 
-          titulo: 'Pastel de Choclo', 
-          categoria: 'Platos Principales', 
-          dificultad: 'Media', 
-          imagen: 'test.jpg' 
-        }
-      ])
-    );
+    // Usamos la propiedad .recetas del JSON importado
+    return res(ctx.status(200), ctx.json(dataReal.recetas));
   }),
 
-  // mock para la api graphql (detalles) usando graphql.query
-  graphql.query('ObtenerDetalleReceta', (req, res, ctx) => {
+  graphql.query('getRecetaById', (req, res, ctx) => {
+    const { id } = req.variables;
+    const recetaEncontrada = dataReal.recetas.find(r => r.id === id);
+
     return res(
       ctx.data({
-        receta: {
-          ingredientes: ['Choclo', 'Carne', 'Cebolla'],
-          preparacion: ['Cocinar carne', 'Moler choclo'],
-          tiempo: '45 min'
-        }
+        getRecetaById: recetaEncontrada ? {
+          id: recetaEncontrada.id,
+          nombre: recetaEncontrada.titulo,
+          ingredientes: recetaEncontrada.detalle.ingredientes,
+          preparacion: recetaEncontrada.detalle.preparacion,
+          tiempo: recetaEncontrada.detalle.tiempo
+        } : null
       })
     );
   }),
