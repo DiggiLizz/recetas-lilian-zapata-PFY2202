@@ -1,6 +1,5 @@
 describe('Evaluación de Comportamiento - Sistema Sekhmet', () => {
   beforeEach(() => {
-    // Esto conectará con tu app que está en npm start
     cy.visit('http://localhost:3000');
   });
 
@@ -22,7 +21,8 @@ describe('Evaluación de Comportamiento - Sistema Sekhmet', () => {
   it('4. Navegación por Tabs: Debería mostrar la receta en la pestaña de guardados', () => {
     cy.contains('VER FICHA').click();
     cy.contains('Guardar Receta').click();
-    cy.get('.boton-cerrar-esquina').click(); 
+    // Ajustado para usar el texto del botón de cierre que vimos antes
+    cy.contains('Volver Al Explorador').click(); 
     cy.contains('Muestras Guardadas').click();
     cy.contains('Pastel de Choclo').should('be.visible');
   });
