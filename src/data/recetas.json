@@ -1,0 +1,130 @@
+{
+  "recetas": [
+    {
+      "id": "1",
+      "titulo": "Pastel De Choclo",
+      "dificultad": "Media",
+      "categoria": "Platos Principales",
+      "imagen": "/assets/imagenes/PastelDeChoclo.webp",
+      "detalle": {
+        "ingredientes": [
+          "Para El Pino: 1 Cda De Aceite, 2 Cebollas, 500g De Carne Picada, Comino, Ají Color, Orégano, Condimento Para Carne, ½ Tz De Pasas.",
+          "Acompañamientos: 6 Trutros De Pollo Cocidos, 3 Huevos Duros, ½ Tz De Aceitunas Negras.",
+          "Para El Pastel: 10 A 12 Choclos Pasteleros, 1 Cdta De Albahaca Deshidratada, 1 Cda De Mantequilla, ¾ Tz De Leche, 1 Cdta De Sal, 5 Hojas De Albahaca Fresca."
+        ],
+        "preparacion": [
+          "Sofreír La Cebolla Hasta Que Esté Transparente E Incorporar La Carne Con Los Aliños Hasta Que Esté Jugosa. Agregar Pasas Y Reservar.",
+          "Procesar El Choclo Con La Albahaca Deshidratada Hasta Obtener Una Pasta.",
+          "Cocinar La Pasta De Choclo Con Mantequilla, Agregar Leche Y Revolver Hasta Espesar. Condimentar Con Sal Y Albahaca Fresca.",
+          "En Fuentes De Greda, Distribuir El Pino, El Pollo, El Huevo Y Las Aceitunas.",
+          "Cubrir Con La Mezcla De Choclo Y Espolvorear Azúcar.",
+          "Hornear A 190°C Por 30 A 35 Minutos Hasta Dorar."
+        ],
+        "tiempo": "60 Min"
+      }
+    },
+    {
+      "id": "2",
+      "titulo": "Leche Asada",
+      "dificultad": "Baja",
+      "categoria": "Postres",
+      "imagen": "/assets/imagenes/lecheAsada.jpg",
+      "detalle": {
+        "ingredientes": [
+          "Mezcla: 1 Litro De Leche Entera, 6 Huevos, 1 Taza De Azúcar, Esencia De Vainilla.",
+          "Caramelo: 1 Taza De Azúcar, ½ Taza De Agua."
+        ],
+        "preparacion": [
+          "Preparar El Caramelo Calentando Azúcar Y Agua En El Molde Hasta Que Esté Rubio.",
+          "Batir Suavemente Los Huevos Con El Azúcar, Agregar La Leche Y Vainilla Sin Hacer Espuma.",
+          "Verter La Mezcla En El Molde Con Caramelo.",
+          "Hornear A 180°C Por 45 Minutos O Hasta Que La Superficie Esté Manchada Y Cuajada."
+        ],
+        "tiempo": "50 Min"
+      }
+    },
+    {
+      "id": "3",
+      "titulo": "Carne Mongoliana",
+      "dificultad": "Media",
+      "categoria": "Platos Principales",
+      "imagen": "/assets/imagenes/CarneMongolina.jpg",
+      "detalle": {
+        "ingredientes": [
+          "Proteína: 500g De Posta O Asiento En Tiras Finas.",
+          "Vegetales: 2 Atados De Cebollín (Parte Verde), 1 Diente De Ajo, Jengibre Fresco.",
+          "Salsa: Salsa De Soya, Maicena, Vino Blanco, Aceite."
+        ],
+        "preparacion": [
+          "Marinar La Carne Con Un Poco De Soya Y Maicena.",
+          "Saltear La Carne A Fuego Muy Alto En Un Wok Hasta Sellar.",
+          "Agregar Ajo, Jengibre Y La Parte Verde Del Cebollín.",
+          "Incorporar Salsa De Soya Y Vino Blanco, Cocinar Por 2 Minutos Hasta Espesar."
+        ],
+        "tiempo": "25 Min"
+      }
+    },
+    {
+      "id": "4",
+      "titulo": "Chapsui De Verduras",
+      "dificultad": "Baja",
+      "categoria": "Platos Principales",
+      "imagen": "/assets/imagenes/chapsuiDeverduras.jpg",
+      "detalle": {
+        "ingredientes": [
+          "Mezcla De Vegetales: Dientes De Dragón, Zanahoria En Juliana, Brócoli, Pimentón, Zapallo Italiano.",
+          "Sabor: Salsa De Soya, Caldo De Verduras, Maicena, Aceite De Sésamo."
+        ],
+        "preparacion": [
+          "Saltear Las Verduras Más Duras Primero (Zanahoria Y Brócoli).",
+          "Agregar Los Dientes De Dragón Y Pimentones.",
+          "Verter La Mezcla De Soya Con Maicena Disuelta En Caldo.",
+          "Cocinar Hasta Que Las Verduras Estén Al Dente Y La Salsa Brillante."
+        ],
+        "tiempo": "20 Min"
+      }
+    },
+    {
+      "id": "5",
+      "titulo": "Leche Con Sémola",
+      "dificultad": "Baja",
+      "categoria": "Postres",
+      "imagen": "/assets/imagenes/semolaLeche.jpg",
+      "detalle": {
+        "ingredientes": [
+          "Base: 1 Litro De Leche, 1 Taza De Sémola, ¾ Taza De Azúcar.",
+          "Aromas: Canela En Rama, Cáscara De Naranja.",
+          "Salsa: Vino Tinto, Azúcar, Canela (Para El Almíbar)."
+        ],
+        "preparacion": [
+          "Calentar La Leche Con Azúcar, Canela Y Cáscara De Naranja.",
+          "Agregar La Sémola En Lluvia Revolviendo Constantemente.",
+          "Cocinar A Fuego Bajo Por 5 Minutos Hasta Que Espese.",
+          "Servir Frío Acompañado De Un Almíbar De Vino Tinto."
+        ],
+        "tiempo": "40 Min"
+      }
+    },
+    {
+      "id": "6",
+      "titulo": "Sushi",
+      "dificultad": "Alta",
+      "categoria": "Platos Principales",
+      "imagen": "/assets/imagenes/sushi.avif",
+      "detalle": {
+        "ingredientes": [
+          "Arroz: 2 Tazas De Arroz Para Sushi (Gohan), Vinagre De Arroz, Azúcar, Sal.",
+          "Envoltura: Algas Nori.",
+          "Relleno: Salmón, Queso Crema, Palta, Ciboulette."
+        ],
+        "preparacion": [
+          "Lavar El Arroz Hasta Que El Agua Salga Transparente Y Cocer.",
+          "Aliñar El Arroz Con El Vinagre De Arroz Preparado.",
+          "Extender El Arroz Sobre El Alga Nori En Una Esterilla (Makisu).",
+          "Colocar El Relleno, Enrollar Firmemente Y Cortar En Piezas Iguales."
+        ],
+        "tiempo": "90 Min"
+      }
+    }
+  ]
+}

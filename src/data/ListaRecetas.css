@@ -1,0 +1,120 @@
+/* DISEÑO EDITORIAL SEKHMET - VERSIÓN FINAL EXPANDIDA */
+
+/* 1. Liberamos el fondo y el ancho del contenedor */
+.container {
+  width: 100%;
+  max-width: 1400px; /* Suficiente espacio para 3 o 4 columnas en PC */
+  margin: 0 auto;
+  padding: 40px 20px;
+  background-color: #f5f0e8; 
+  min-height: 100vh;
+  /* Eliminamos cualquier alineación flex que fuerce el centro vertical */
+  display: block; 
+  box-sizing: border-box;
+}
+
+/* 2. El Título Editorial */
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #2c2012;
+  text-align: center;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  margin-bottom: 40px;
+}
+
+h1 span {
+  color: #b5471b; /* Terracota */
+  font-style: italic;
+}
+
+/* 3. EL GRID: Aquí sucede la magia de las columnas */
+.grid-recetas {
+  display: grid;
+  /* Ajustamos a 350px para una mejor lectura editorial en PC */
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 35px;
+  width: 100%; /* FUNDAMENTAL: Ocupa todo el ancho del container */
+  margin-top: 30px;
+}
+
+/* 4. La Tarjeta: Limitamos su expansión vertical */
+.receta-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(44, 32, 18, 0.08);
+  display: flex;
+  flex-direction: column;
+  height: fit-content; 
+  max-width: 400px; /* Evita que la tarjeta sea demasiado ancha y se estire */
+  margin: 0 auto; /* La centra en su columna del grid */
+  border: 1px solid #e8e0d4;
+  transition: transform 0.3s ease;
+}
+
+.receta-card:hover {
+  transform: translateY(-8px);
+}
+
+/* 5. Imagen: Reducción de escala para oxigenar el texto */
+.imagen-contenedor {
+  width: 100%;
+  height: 180px; /* Reducido de 240px a 180px para ganar espacio */
+  overflow: hidden;
+  position: relative;
+}
+
+.receta-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 6. Etiqueta Terracota Flotante */
+.etiqueta-categoria {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: #b5471b;
+  color: white;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 6px;
+  z-index: 2;
+}
+
+/* 7. Contenido: Eliminamos el flex-grow que inflaba el espacio */
+.contenido-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  /* Ya no usamos flex-grow: 1 para que no empuje el botón al infinito */
+}
+
+.contenido-card h3 {
+  font-family: 'Playfair Display', serif;
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  color: #2c2012;
+}
+
+/* 8. Botón: Ahora se pegará al contenido de arriba */
+.acciones-card-centrada {
+  padding: 0 24px 24px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.boton-ver-centrado {
+  width: 100%;
+  background-color: #b5471b;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}

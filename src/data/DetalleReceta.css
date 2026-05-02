@@ -1,0 +1,75 @@
+/* 1. el entorno clinico (overlay) */
+/* oscurecemos la sala de espera para enfocar al paciente */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(44, 32, 18, 0.8); /* sombra profunda */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px); /* efecto de sedacion visual */
+}
+
+/* 2. la ficha del paciente (ficha-detalle) */
+/* definimos el biotipo de la tarjeta con estilo de revista */
+.ficha-detalle {
+  background-color: #fff8f0; /* crema suave casi blanco */
+  padding: 50px; /* mas espacio para que respire el tejido */
+  border-radius: 20px;
+  width: 90%;
+  max-width: 850px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  position: relative;
+  border: 1px solid #e8e0d4;
+  text-align: left; /* alineacion organica a la izquierda */
+}
+
+/* 3. titulos y secciones (anatomia descriptiva) */
+.ficha-detalle h2 {
+  font-family: 'Playfair Display', serif;
+  color: #b5471b; /* terracota distintivo */
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #d4873a; /* separador siena */
+  padding-bottom: 15px;
+}
+
+.detalle-seccion h3 {
+  font-family: 'Playfair Display', serif;
+  color: #2c2012;
+  font-size: 1.5rem;
+  margin-top: 25px;
+  font-style: italic;
+}
+
+/* 4. listados (analitica de suministros) */
+/* aumentamos el interlineado para evitar la fatiga visual */
+.detalle-seccion ul, .detalle-seccion ol {
+  padding-left: 20px;
+  line-height: 1.8; /* mas aire entre cada ingrediente/paso */
+  color: #4a3728;
+}
+
+.detalle-seccion li {
+  margin-bottom: 10px; /* distancia sanitaria entre lineas */
+}
+
+/* 5. boton de alta (volver al explorador) */
+.boton-ver {
+  background-color: #b5471b;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: opacity 0.3s;
+}
+
+.boton-ver:hover {
+  opacity: 0.9;
+}

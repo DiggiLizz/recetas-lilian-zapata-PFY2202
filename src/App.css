@@ -1,38 +1,44 @@
+body {
+  background-color: #f5f0e8; /* tono crema para bajar el estres visual */
+  margin: 0;
+  display: block; 
+  width: 100%;
+}
+
+/* 2. ajuste de la estructura osea (app wrapper) */
 .App {
-  text-align: center;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* 3. el contenedor (oxigenacion de tejidos) */
+.container {
+  width: 100%;
+  max-width: 1400px; /* espacio para que respiren 3 o 4 columnas en pc */
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box; /* calculo preciso para no inflamar el ancho */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* 4. el grid (distribucion de la camada) */
+.grid-recetas {
+  display: grid;
+  /* auto-fill: si hay espacio, acomoda mas pacientes por fila */
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px; /* distancia sanitaria entre cada tarjeta */
+  width: 100%;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* 5. tarjeta editorial (el espécimen) */
+.receta-card {
+  background: #faf7f2;
+  border-radius: 18px; /* redondeo suave, sin aristas que lastimen */
+  overflow: hidden; /* nada sobresale de la dermis de la tarjeta */
+  box-shadow: 0 10px 20px rgba(44, 32, 18, 0.08); /* relieve para resaltar el organo */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  height: 520px; /* altura estandarizada para evitar deformidades */
+  border: 1px solid #e8e0d4;
 }
