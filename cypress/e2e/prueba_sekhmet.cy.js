@@ -1,21 +1,25 @@
+// pruebas 
+
 import dataReal from '../../src/data/recetas.json'; 
 
 describe('Evaluación de Comportamiento - Sistema Sekhmet', () => {
   
   beforeEach(() => {
+    // evitamos que colapse la receta por errores menores externos
     Cypress.on('uncaught:exception', () => false);
 
-    // 1. INTERCEPTOR DE LISTADO: Captura la petición inicial
+    // 1. interceptor de listado: sintoniza la señal de los suministros base
     cy.intercept('GET', '**/api/listado*', (req) => {
       req.reply({
         statusCode: 200,
-        body: dataReal.recetas 
+        body: dataReal.recetas   //minyeccion de los datos
       });
     }).as('getListado');
 
-    // 2. INTERCEPTOR DE DETALLE (GraphQL): Captura la ficha técnica
+    // 2. interceptor de detalle (graphql): realiza la biopsia profunda de la receta
     cy.intercept('POST', '**/api/graphql*', (req) => {
       const { id } = req.body.variables || {};
+      // busqueda del id espeficico en las recetas
       const recetaOriginal = dataReal.recetas.find(r => r.id === id) || dataReal.recetas[0];
 
       req.reply({
@@ -32,28 +36,34 @@ describe('Evaluación de Comportamiento - Sistema Sekhmet', () => {
       });
     }).as('getReceta');
 
-    // 3. VISITA: Siempre al final para que los interceptores estén listos
+    // 3. visita: ingresamos al pabellon (localhost) con los monitores ya encendidos
     cy.visit('http://localhost:3000');
   });
 
-  // --- TESTS CORREGIDOS ---
+  // --- test ---
 
   it('1. Carga de Interfaz: Debería mostrar el título y las tarjetas reales', () => {
-    // Verificamos visualmente sin bloquear con wait si los datos ya cargaron
+    // verificacion que el nombre de la clinica sekhmet este visible
     cy.get('h1').contains('Sekhmet', { matchCase: false }).should('be.visible');
+    // confirmacion que hay al menos una muestra (tarjeta) en el mostrador
     cy.get('[data-testid="receta-card"]').should('have.length.at.least', 1);
   });
 
   it('2. Biopsia de Datos: Debería abrir la ficha técnica con ingredientes', () => {
+    // seleccionar la primera muestra para examen
     cy.contains('Ver Ficha', { matchCase: false }).first().click();
+    // esperamos que el monitor graphql termine de procesar la biopsia
     cy.wait('@getReceta'); 
+    // validacion que los ingredientes (tejido interno) sean visibles
     cy.contains('Ingredientes', { matchCase: false }).should('be.visible');
   });
 
   it('3. Registro de Favoritos: Debería aumentar el contador de muestras', () => {
     cy.contains('Ver Ficha', { matchCase: false }).first().click();
     cy.wait('@getReceta');
+    // inocular la receta en el registro de guardados
     cy.contains('Guardar Receta', { matchCase: false }).click();
+    // el contador debe reflejar el ingreso de la nueva cepa 
     cy.contains('Muestras Guardadas (1)', { matchCase: false }).should('be.visible');
   });
 
@@ -64,13 +74,13 @@ describe('Evaluación de Comportamiento - Sistema Sekhmet', () => {
     cy.wait('@getReceta');
     cy.contains('Guardar Receta', { matchCase: false }).click();
     
-    // Usamos el botón de cierre (×)
+    // cerrar la ficha tecnica usando el instrumento quirurgico (x)
     cy.get('button').contains('×').click();
     
-    // Cambio de pestaña
+    // se traslada a la unidad de archivos (pestaña guardados)
     cy.contains('Muestras Guardadas', { matchCase: false }).click();
     
-    // Verificación en el banco histórico
+    // confirmacion que el banco historico este abierto y la muestra este preservada
     cy.contains('Banco De Muestras Guardadas', { matchCase: false }).should('be.visible');
     cy.contains(primeraRecetaNombre, { matchCase: false }).should('be.visible');
   });

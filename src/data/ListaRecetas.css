@@ -1,6 +1,6 @@
-/* DISEÑO EDITORIAL SEKHMET - VERSIÓN FINAL EXPANDIDA */
+/* DISEÑO EDITORIAL SEKHMET  */
 
-/* 1. Liberamos el fondo y el ancho del contenedor */
+/* 1. liberacion del fondo y el ancho del contenedor */
 .container {
   width: 100%;
   max-width: 1400px; /* Suficiente espacio para 3 o 4 columnas en PC */
@@ -8,12 +8,11 @@
   padding: 40px 20px;
   background-color: #f5f0e8; 
   min-height: 100vh;
-  /* Eliminamos cualquier alineación flex que fuerce el centro vertical */
   display: block; 
   box-sizing: border-box;
 }
 
-/* 2. El Título Editorial */
+/* 2. titulo editorial */
 h1 {
   font-family: 'Playfair Display', serif;
   color: #2c2012;
@@ -23,21 +22,20 @@ h1 {
 }
 
 h1 span {
-  color: #b5471b; /* Terracota */
+  color: #b5471b; 
   font-style: italic;
 }
 
-/* 3. EL GRID: Aquí sucede la magia de las columnas */
+/* 3. grid:  columnas */
 .grid-recetas {
   display: grid;
-  /* Ajustamos a 350px para una mejor lectura editorial en PC */
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 35px;
-  width: 100%; /* FUNDAMENTAL: Ocupa todo el ancho del container */
+  width: 100%;
   margin-top: 30px;
 }
 
-/* 4. La Tarjeta: Limitamos su expansión vertical */
+/* 4. tarjeta: limitacion de su expansion vertical */
 .receta-card {
   background: #ffffff;
   border-radius: 18px;
@@ -56,10 +54,10 @@ h1 span {
   transform: translateY(-8px);
 }
 
-/* 5. Imagen: Reducción de escala para oxigenar el texto */
+/* 5. imagen: reduccion de escala para oxigenar el texto */
 .imagen-contenedor {
   width: 100%;
-  height: 180px; /* Reducido de 240px a 180px para ganar espacio */
+  height: 180px; 
   overflow: hidden;
   position: relative;
 }
@@ -70,7 +68,7 @@ h1 span {
   object-fit: cover;
 }
 
-/* 6. Etiqueta Terracota Flotante */
+/* 6. etiqueta terracota flotante */
 .etiqueta-categoria {
   position: absolute;
   top: 15px;
@@ -85,12 +83,11 @@ h1 span {
   z-index: 2;
 }
 
-/* 7. Contenido: Eliminamos el flex-grow que inflaba el espacio */
+/* 7. contenido: eliminacion del flex-grow que inflaba el espacio */
 .contenido-card {
   padding: 24px;
   display: flex;
   flex-direction: column;
-  /* Ya no usamos flex-grow: 1 para que no empuje el botón al infinito */
 }
 
 .contenido-card h3 {
@@ -100,7 +97,7 @@ h1 span {
   color: #2c2012;
 }
 
-/* 8. Botón: Ahora se pegará al contenido de arriba */
+/* 8. boton */
 .acciones-card-centrada {
   padding: 0 24px 24px 24px;
   display: flex;

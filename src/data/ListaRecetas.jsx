@@ -10,7 +10,7 @@ const ListaRecetas = () => {
   const [pestañaActiva, setPestañaActiva] = useState('explorar');
 
   useEffect(() => {
-    // Usamos la ruta sintonizada con Handlers y Cypress
+    // conectar con el servidor para extraer el censo de recetas
     fetch('/api/listado')
       .then((res) => {
         if (!res.ok) throw new Error('Problemas al cargar recetas (Error Api)'); 
@@ -20,23 +20,26 @@ const ListaRecetas = () => {
       .catch((err) => setError(err.message));
   }, []);
 
+  // protocolo para derivar una muestra al banco de archivos permanentes
   const guardarReceta = (receta) => {
     if (!guardadas.find(r => r.id === receta.id)) {
       setGuardadas([...guardadas, receta]);
     }
   };
 
+  // procedimiento de descarte de muestras del banco
   const eliminarGuardada = (id) => {
     setGuardadas(guardadas.filter(r => r.id !== id));
   };
 
+  // localizamos el especimen correcto para analizar en el microscopio (modal)
   const recetaParaModal = idSeleccionado 
     ? [...recetas, ...guardadas].find(r => r.id === idSeleccionado) 
     : null;
 
   return (
     <div className="container">
-      {/* Título siempre visible para que Cypress no falle el "be.visible" */}
+      {/* titulo siempre visible para que cypress no falle el "be.visible" */}
       <h1 data-testid="main-title">Recetas <span>Sekhmet</span></h1>
       <h2>Crónicas Gastronómicas Contemporáneas</h2>
 
@@ -123,7 +126,7 @@ const ListaRecetas = () => {
         </>
       )}
 
-      {/* Modal de Detalle */}
+      {/* mdal de detalle */}
       {idSeleccionado && recetaParaModal && (
         <DetalleReceta 
           idReceta={idSeleccionado} 

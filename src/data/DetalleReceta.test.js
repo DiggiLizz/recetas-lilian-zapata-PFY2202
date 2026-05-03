@@ -20,17 +20,17 @@ test('deberia alcanzar cobertura total en el detalle de receta', async () => {
     />
   );
 
-  // 1. Sincronización: Buscamos 60 Min (no 45)
+  // 1. sincronizacion: se busca 60 Min 
   await waitFor(() => {
     expect(screen.getByText(/60 Min/i)).toBeInTheDocument();
   });
 
-  // 2. Cubrir Línea 76 (Cierre):
+  // 2. cubrir linea 76 (Cierre)
   const btnVolver = screen.getByTestId('btn-cerrar-detalle');
   fireEvent.click(btnVolver);
   expect(mockAlCerrar).toHaveBeenCalled();
 
-  // 3. Cubrir Línea de Guardado:
+  // 3. cubrir linea de guardado
   const btnGuardar = screen.getByText(/Guardar Receta/i);
   fireEvent.click(btnGuardar);
   expect(mockOnGuardar).toHaveBeenCalled();

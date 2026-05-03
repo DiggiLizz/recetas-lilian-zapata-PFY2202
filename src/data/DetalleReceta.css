@@ -12,7 +12,7 @@
 }
 
 /* 2. la ficha del paciente (ficha-detalle) */
-/* definimos el biotipo de la tarjeta con estilo de revista */
+/* definicion el biotipo de la tarjeta con estilo de revista */
 .ficha-detalle {
   background-color: #fff8f0; /* crema suave casi blanco */
   padding: 50px; /* mas espacio para que respire el tejido */
@@ -46,7 +46,7 @@
 }
 
 /* 4. listados (analitica de suministros) */
-/* aumentamos el interlineado para evitar la fatiga visual */
+/* aumento del interlineado para evitar la fatiga visual */
 .detalle-seccion ul, .detalle-seccion ol {
   padding-left: 20px;
   line-height: 1.8; /* mas aire entre cada ingrediente/paso */
