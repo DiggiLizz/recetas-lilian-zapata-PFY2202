@@ -47,6 +47,6 @@ describe('Auditoría Integral - ListaRecetas', () => {
     
     const mensajeError = await screen.findByTestId('error-message');
     expect(mensajeError).toBeInTheDocument();
-    expect(mensajeError).toHaveTextContent(/Paciente Con Cuadro Febril/i);
+    expect(mensajeError).toHaveTextContent(/Problemas al cargar recetas/i);
   });
 });

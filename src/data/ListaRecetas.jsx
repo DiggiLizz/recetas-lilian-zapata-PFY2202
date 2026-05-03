@@ -13,7 +13,7 @@ const ListaRecetas = () => {
     // Usamos la ruta sintonizada con Handlers y Cypress
     fetch('/api/listado')
       .then((res) => {
-        if (!res.ok) throw new Error('Paciente Con Cuadro Febril (Error Api)'); 
+        if (!res.ok) throw new Error('Problemas al cargar recetas (Error Api)'); 
         return res.json();
       })
       .then((data) => setRecetas(data)) 

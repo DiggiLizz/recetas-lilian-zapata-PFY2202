@@ -4,11 +4,12 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 
 async function activarlaboratorio() {
-  if (process.env.NODE_ENV === 'development') {
+  // AÑADIMOS: !window.Cypress para que el laboratorio no se active durante los tests
+  if (process.env.NODE_ENV === 'development' && !window.Cypress) { 
     const { worker } = require('./mocks/browser');
-    // el await asegura que el laboratorio este listo antes de recibir al paciente
+    
     await worker.start({
-      onUnhandledRequest: 'bypass', // si no conoces la muestra, dejala pasar
+      onUnhandledRequest: 'bypass', 
     });
   }
 }
